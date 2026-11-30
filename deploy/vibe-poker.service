@@ -6,15 +6,16 @@ Wants=redis-server.service
 
 [Service]
 Type=simple
-User=vibepoker
-WorkingDirectory=/srv/vibe-poker
-EnvironmentFile=/srv/vibe-poker/.env
+User=luna
+WorkingDirectory=/home/luna/projects/vibe-poker-game
+EnvironmentFile=/home/luna/projects/vibe-poker-game/.env
+# Adjust if node is not in /usr/bin (check with `which node` as the luna user)
 ExecStart=/usr/bin/node server/index.js
 Restart=always
 RestartSec=3
 NoNewPrivileges=true
 ProtectSystem=full
-ProtectHome=true
+ProtectHome=read-only
 PrivateTmp=true
 
 [Install]

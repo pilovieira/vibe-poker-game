@@ -53,7 +53,7 @@ A dedicated space for the most rare and memorable hands in your group's history.
 - **Server**: Node.js + Express (`server/`), serving the static pages in `public/` and a small JSON API under `/api`.
 - **Data**: Redis. Everything the app stores lives under the `vibe-poker:` key prefix (hashes `players`, `games`, `hof`, plus `admins` and short-lived `session:*` keys), so the same Redis can host other apps.
 - **Admin**: Only admins can change data. Admins are e-mail + password; the password is stored as a salted scrypt hash in Redis (never in git or `.env`). Login creates an opaque server-side session (HttpOnly, SameSite=Strict cookie, 8 h), logins are rate limited per IP, every write endpoint requires the session and all input is validated on the server.
-- **Deploy**: dedicated server "luna" (systemd + nginx, see `deploy/`), manual GitHub Actions workflow over SSH.
+- **Deploy**: dedicated server "luna", same flow as the other apps there: `ssh vibe-poker-deploy` runs `deploy/deploy.sh` (git fast-forward, `npm ci` if the lock changed, systemd restart, health check). Cloudflare Tunnel exposes it. See `deploy/DEPLOY.md`.
 
 ---
 
@@ -64,7 +64,7 @@ A dedicated space for the most rare and memorable hands in your group's history.
 - `public/api.js`: browser client for the `/api` endpoints.
 - `server/`: `index.js` (boot), `app.js` (routes), `store.js` (Redis data + validation), `auth.js` (admin login and sessions).
 - `scripts/`: `create-admin.js`, `import-firebase.js` (one-off migration).
-- `deploy/`: systemd unit and nginx example. `.github/workflows/`: deploy (manual) and secrets scan.
+- `deploy/`: server-side deploy script, systemd unit and the setup guide. `.github/workflows/`: secrets scan.
 - `test/`: integration tests (`npm test`, needs a Redis).
 
 ---
@@ -84,10 +84,10 @@ Put `FIREBASE_DB_URL` in `.env`, then `npm run import-firebase` (use `-- --dry-r
 
 ## 🔒 Security (public repository)
 
-- No secret is ever committed: configuration comes from `.env` (git-ignored; `.env.example` only has placeholders), admin passwords live hashed in Redis, deploy keys live in GitHub Actions secrets (`LUNA_HOST`, `LUNA_USER`, `LUNA_SSH_KEY`, `LUNA_KNOWN_HOSTS`).
+- No secret is ever committed: configuration comes from `.env` (git-ignored; `.env.example` only has placeholders), admin passwords live hashed in Redis, the deploy key is a dedicated SSH key kept on the developer machine, restricted on the server to the deploy script (nothing deploy-related is stored in GitHub).
 - A gitleaks workflow scans every push and pull request. Enable GitHub secret scanning and push protection in the repository settings too.
 - Redis must listen only on localhost (or be firewalled) and, if possible, require a password (`REDIS_URL=redis://:password@127.0.0.1:6379`).
-- Serve the site over HTTPS (nginx + certbot); the session cookie gets the `Secure` flag automatically behind the proxy with `TRUST_PROXY=1`.
+- Serve the site over HTTPS (Cloudflare Tunnel); the session cookie gets the `Secure` flag automatically behind the proxy with `TRUST_PROXY=1`.
 
 ---
 
