@@ -608,10 +608,22 @@ h1 {
 }
 
 .hof-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    grid-template-areas:
+        "av name hand"
+        "av date hand";
+    align-items: center;
+    column-gap: 12px;
 }
+
+.hof-info .ranking-avatar { grid-area: av; }
+.hof-name { grid-area: name; }
+.hof-date { grid-area: date; }
+.suit-dark { color: var(--text); }
+
+.hof-hand { grid-area: hand; }
 
 .hof-name {
     font-weight: 700;
@@ -1191,10 +1203,32 @@ h1 {
         font-size: 1.9rem;
     }
 
+    /* year on top, Win/Rate/Buy and History on a row below it */
+    .year-header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .year-header {
+        order: -1;
+        width: 100%;
+    }
+
+    .year-history-btn,
+    .year-mode-switch {
+        position: static;
+        transform: none;
+    }
+
+    .year-history-btn {
+        margin-left: auto;
+    }
+
     .year-history-btn,
     .year-mode-switch button {
-        font-size: 0.66rem;
-        padding: 5px 8px;
+        font-size: 0.7rem;
+        padding: 6px 10px;
     }
 
     .year-history-btn {
@@ -1230,8 +1264,31 @@ h1 {
         flex-direction: column;
     }
 
+    /* the five blind buttons fit on one row */
+    .dash-btn {
+        min-width: 0;
+        padding: 9px 11px;
+        font-size: 0.8rem;
+    }
+
     .addon-item {
         padding: 8px 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    .hof-info {
+        grid-template-columns: 44px 1fr;
+        grid-template-areas:
+            "av name"
+            "av date"
+            "hand hand";
+    }
+
+    .hof-hand {
+        margin-top: 8px;
+        text-align: left;
+        font-size: 1.05rem;
     }
 }
 

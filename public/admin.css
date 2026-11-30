@@ -282,6 +282,7 @@ input[type=file].form-control { padding: 9px; }
 /* ---- Mobile ---- */
 @media (max-width: 768px) {
     .container { padding: 14px 12px 30px; }
+    h1 { font-size: 1.6rem; margin-bottom: 18px; }
     .admin-grid-2, .admin-grid-3 { grid-template-columns: 1fr; gap: 0; }
     .admin-card { padding: 18px 14px; margin-bottom: 20px; }
     .admin-card h2 { font-size: 1.3rem; }
@@ -292,8 +293,12 @@ input[type=file].form-control { padding: 9px; }
     .btn-submit, .btn-logout { min-height: 44px; }
     .btn-delete { padding: 8px 12px; min-height: 36px; }
     #players-list-container { max-height: 320px !important; }
-    .admin-table th, .admin-table td { padding: 8px 6px; font-size: 0.85em; white-space: nowrap; }
+    .admin-table th, .admin-table td { padding: 8px 4px; font-size: 0.8em; }
     .admin-table th:first-child, .admin-table td:first-child { display: none; }
+    /* games table: drop "Players / Pot" and stack Edit / Delete so the actions stay on screen */
+    #tab-games .admin-table th:nth-child(5), #tab-games .admin-table td:nth-child(5) { display: none; }
+    #tab-games .admin-table .ranking-avatar { display: none; }
+    .admin-table td:last-child .btn-delete { display: block; width: 100%; margin: 3px 0; }
 }
 
 @media (max-width: 420px) {
