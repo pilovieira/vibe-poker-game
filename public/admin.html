@@ -6,294 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Poker - Admin</title>
     <link rel="stylesheet" href="ranking.css">
-    <style>
-        /* Admin-specific overrides and styling */
-        .admin-subnav {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .subnav-btn {
-            background: rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1em;
-        }
-
-        .subnav-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .subnav-btn.active {
-            background: #ffd700;
-            color: #0b2e1b;
-            border-color: #ffd700;
-            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
-        }
-
-        .admin-card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            margin-bottom: 30px;
-        }
-
-        .admin-card h2 {
-            color: #0b2e1b;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #1a7a42;
-            padding-bottom: 8px;
-            font-size: 1.8em;
-        }
-
-        /* Form styling */
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #333;
-            font-size: 0.95em;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border: 1.5px solid #ccc;
-            border-radius: 6px;
-            font-size: 1em;
-            transition: border-color 0.3s;
-            background: #fff;
-            color: #333;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: #1a7a42;
-        }
-
-        .btn-submit {
-            background: #1a7a42;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 1em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-submit:hover {
-            background: #145c32;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
-        }
-
-        /* Tables & Lists */
-        .admin-table-container {
-            overflow-x: auto;
-            margin-top: 20px;
-        }
-
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        .admin-table th, .admin-table td {
-            padding: 12px 15px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-            vertical-align: middle;
-        }
-
-        .admin-table th {
-            background: #f4f6f9;
-            color: #495057;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.85em;
-            letter-spacing: 0.5px;
-        }
-
-        .admin-table tr:hover {
-            background: rgba(26, 122, 66, 0.05);
-        }
-
-        .btn-delete {
-            background: #d32f2f;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.85em;
-            transition: background 0.2s;
-        }
-
-        .btn-delete:hover {
-            background: #b71c1c;
-        }
-
-        /* Alerts */
-        .alert {
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            font-weight: bold;
-            display: none;
-        }
-
-        .alert-success {
-            background: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
-        }
-
-        .alert-error {
-            background: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
-        }
-
-        .player-list-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 15px;
-            background: #f8f9fa;
-            border: 1.5px solid #e9ecef;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            transition: all 0.2s;
-        }
-
-        .player-list-item:hover {
-            border-color: #1a7a42;
-            transform: translateX(4px);
-        }
-
-        .player-info-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-
-        .year-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-        .year-nav button { padding: 6px 14px; border: 1px solid #1a7a42; border-radius: 16px; background: white; color: #1a7a42; font-weight: bold; cursor: pointer; }
-        .year-nav button.active { background: #1a7a42; color: white; }
-        .game-players-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
-        .game-player-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
-        .game-player-row label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: normal; cursor: pointer; }
-        .game-player-row input[type=number] { width: 60px; padding: 4px; }
-        .game-pot-preview { margin-top: 10px; font-weight: bold; color: #333; }
-        .admin-grid { display: grid; gap: 30px; }
-        .admin-grid-2 { grid-template-columns: 1fr 1fr; }
-        .admin-grid-3 { grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
-
-        /* ---- Mobile ---- */
-        @media (max-width: 768px) {
-            body { padding: 12px; }
-            .container { margin-top: 12px; }
-
-            .admin-grid-2, .admin-grid-3 { grid-template-columns: 1fr; gap: 0; }
-
-            .admin-card { padding: 18px 16px; margin-bottom: 20px; }
-            .admin-card h2 { font-size: 1.3em; }
-            h1 { font-size: 1.8em; margin-bottom: 20px; }
-
-            /* Full-width segmented tabs */
-            .admin-subnav { gap: 8px; margin-bottom: 20px; }
-            .subnav-btn { flex: 1 1 0; padding: 10px 6px; font-size: 0.85em; }
-
-            /* 16px inputs stop iOS Safari from zooming on focus; bigger tap targets */
-            .form-control { font-size: 16px; padding: 12px; }
-            .btn-submit, .btn-logout { min-height: 44px; }
-            .btn-delete { padding: 8px 12px; min-height: 36px; }
-
-            .player-list-item { padding: 8px 10px; }
-            #players-list-container { max-height: 320px !important; }
-
-            /* Tables: keep them readable, scroll sideways if still too wide */
-            .admin-table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .admin-table th, .admin-table td { padding: 8px 6px; font-size: 0.85em; white-space: nowrap; }
-            .admin-table th:first-child, .admin-table td:first-child { display: none; }
-        }
-
-        @media (max-width: 420px) {
-            .subnav-btn { font-size: 0.75em; }
-            .admin-table th, .admin-table td { padding: 8px 4px; font-size: 0.8em; }
-        }
-
-        [hidden] { display: none !important; }
-
-        .container { margin-top: 30px; }
-
-        .admin-topbar {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-
-        .user-email {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.9em;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .btn-logout {
-            background: rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-logout:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .login-wrapper {
-            min-height: 70vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 380px;
-            margin-bottom: 0;
-        }
-    </style>
+    <link rel="stylesheet" href="admin.css">
 </head>
 
 <body>
@@ -363,7 +76,7 @@
                             <label style="font-weight: normal; margin-top: 8px;"><input type="checkbox" id="player-avatar-remove" onchange="handleAvatarRemoveToggle()"> Remove avatar</label>
                         </div>
                         <button type="submit" class="btn-submit" id="player-submit-btn">Add Player</button>
-                        <button type="button" class="btn-submit" id="player-cancel-btn" style="display: none; background: #777; margin-top: 10px;" onclick="resetPlayerForm()">Cancel edit</button>
+                        <button type="button" class="btn-submit btn-secondary" id="player-cancel-btn" style="display: none; margin-top: 10px;" onclick="resetPlayerForm()">Cancel edit</button>
                     </form>
                 </div>
 
@@ -372,7 +85,7 @@
                     <h2>👥 Registered Players</h2>
                     <div id="players-list-container" style="max-height: 400px; overflow-y: auto; padding-right: 5px;">
                         <!-- Dynamic list -->
-                        <div class="loading" style="color: #333; font-size: 1.1em; padding: 20px;"><span class="spinner"></span>Loading players...</div>
+                        <div class="loading" style="color: var(--muted); font-size: 1.1em; padding: 20px;"><span class="spinner"></span>Loading players...</div>
                     </div>
                 </div>
             </div>
@@ -396,7 +109,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Players &amp; buy-ins / add-ons <span style="font-weight: normal; color: #666;">(leave empty for old games with only winners)</span></label>
+                        <label>Players &amp; buy-ins / add-ons <span style="font-weight: normal; color: var(--muted);">(leave empty for old games with only winners)</span></label>
                         <div id="game-players-list" class="game-players-list"></div>
                         <div id="game-pot-preview" class="game-pot-preview"></div>
                     </div>
@@ -415,7 +128,7 @@
                         </div>
                     </div>
                     <button type="submit" class="btn-submit" id="game-submit-btn" style="margin-top: 10px;">Save Game Result</button>
-                    <button type="button" class="btn-submit" id="game-cancel-btn" style="display: none; background: #777; margin-top: 10px;" onclick="resetGameForm()">Cancel edit</button>
+                    <button type="button" class="btn-submit btn-secondary" id="game-cancel-btn" style="display: none; margin-top: 10px;" onclick="resetGameForm()">Cancel edit</button>
                 </form>
             </div>
 
@@ -438,7 +151,7 @@
                         <tbody id="games-table-body">
                             <!-- Dynamic content -->
                             <tr>
-                                <td colspan="6" style="color: #333; font-size: 1.1em; padding: 20px; text-align: center;"><span class="spinner" style="vertical-align: -0.15em; margin-right: 10px;"></span>Loading games...</td>
+                                <td colspan="6" style="color: var(--muted); font-size: 1.1em; padding: 20px; text-align: center;"><span class="spinner" style="vertical-align: -0.15em; margin-right: 10px;"></span>Loading games...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -489,7 +202,7 @@
                         <tbody id="hof-table-body">
                             <!-- Dynamic content -->
                             <tr>
-                                <td colspan="5" style="color: #333; font-size: 1.1em; padding: 20px; text-align: center;"><span class="spinner" style="vertical-align: -0.15em; margin-right: 10px;"></span>Loading Hall of Fame records...</td>
+                                <td colspan="5" style="color: var(--muted); font-size: 1.1em; padding: 20px; text-align: center;"><span class="spinner" style="vertical-align: -0.15em; margin-right: 10px;"></span>Loading Hall of Fame records...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -663,7 +376,7 @@
         function renderPlayers() {
             const container = document.getElementById('players-list-container');
             if (players.length === 0) {
-                container.innerHTML = '<p style="color: #666; font-style: italic; padding: 10px;">No players registered.</p>';
+                container.innerHTML = '<p style="color: var(--muted); font-style: italic; padding: 10px;">No players registered.</p>';
                 return;
             }
 
@@ -676,10 +389,10 @@
                     <div class="player-list-item">
                         <div class="player-info-container">
                             ${avatarHtml}
-                            <span style="font-weight: bold; color: #333;">${escapeHtml(p.name)}</span>
+                            <span style="font-weight: bold; color: var(--muted);">${escapeHtml(p.name)}</span>
                         </div>
                         <div>
-                            <button class="btn-delete" style="background: #1a7a42;" onclick="handleEditPlayer('${p.id}')">Edit</button>
+                            <button class="btn-delete btn-edit" onclick="handleEditPlayer('${p.id}')">Edit</button>
                         </div>
                     </div>
                 `;
@@ -757,7 +470,7 @@
         function renderGames() {
             const tbody = document.getElementById('games-table-body');
             if (games.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="color: #666; font-style: italic; text-align: center;">No games recorded.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="color: var(--muted); font-style: italic; text-align: center;">No games recorded.</td></tr>';
                 return;
             }
 
@@ -784,17 +497,17 @@
                     ? (w2Avatar
                         ? `<div style="display: flex; align-items: center; gap: 8px;"><div class="ranking-avatar small" style="width: 24px; height: 24px; margin: 0;"><img src="${w2Avatar}" alt="${game.winner2Name}"></div>${game.winner2Name}</div>`
                         : game.winner2Name)
-                    : '<span style="color: #999;">-</span>';
+                    : '<span style="color: var(--muted);">-</span>';
 
                 return `
                     <tr>
-                        <td style="font-weight: bold; color: #666;">${n}</td>
+                        <td style="font-weight: bold; color: var(--muted);">${n}</td>
                         <td style="font-weight: bold;">${game.date}</td>
                         <td>${w1Display}</td>
                         <td>${w2Display}</td>
-                        <td>${game.prizes ? `${game.entries.length} players · R$ ${game.prizes.pot}` : '<span style="color: #999;">-</span>'}</td>
+                        <td>${game.prizes ? `${game.entries.length} players · R$ ${game.prizes.pot}` : '<span style="color: var(--muted);">-</span>'}</td>
                         <td>
-                            <button class="btn-delete" style="background: #1a7a42;" onclick="handleEditGame('${game.id}')">Edit</button>
+                            <button class="btn-delete btn-edit" onclick="handleEditGame('${game.id}')">Edit</button>
                             <button class="btn-delete" onclick="handleDeleteGame('${game.id}', this)">Delete</button>
                         </td>
                     </tr>
@@ -805,7 +518,7 @@
         function renderHof() {
             const tbody = document.getElementById('hof-table-body');
             if (hofEntries.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="color: #666; font-style: italic; text-align: center;">No Hall of Fame records.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" style="color: var(--muted); font-style: italic; text-align: center;">No Hall of Fame records.</td></tr>';
                 return;
             }
 
@@ -817,7 +530,7 @@
 
                 return `
                     <tr>
-                        <td style="font-weight: bold; color: #666;">${idx + 1}</td>
+                        <td style="font-weight: bold; color: var(--muted);">${idx + 1}</td>
                         <td style="font-weight: bold;">${entry.date}</td>
                         <td>${playerDisplay}</td>
                         <td><span class="hof-hand" style="margin: 0; font-size: 0.9em; padding: 4px 10px;">${entry.hand}</span></td>
