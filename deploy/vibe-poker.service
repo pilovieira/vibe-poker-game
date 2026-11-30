@@ -1,0 +1,21 @@
+# /etc/systemd/system/vibe-poker.service
+[Unit]
+Description=Vibe Poker (Node + Redis)
+After=network.target redis-server.service
+Wants=redis-server.service
+
+[Service]
+Type=simple
+User=vibepoker
+WorkingDirectory=/srv/vibe-poker
+EnvironmentFile=/srv/vibe-poker/.env
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

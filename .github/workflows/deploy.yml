@@ -1,0 +1,36 @@
+# Deploys to the "luna" server over SSH. Manual trigger only until the server and keys are ready.
+# Required repository secrets: LUNA_HOST, LUNA_USER, LUNA_SSH_KEY (private key), LUNA_KNOWN_HOSTS (output of `ssh-keyscan <host>`)
+name: Deploy to luna
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - name: Prepare SSH
+        env:
+          SSH_KEY: ${{ secrets.LUNA_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.LUNA_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Sync files
+        env:
+          TARGET: ${{ secrets.LUNA_USER }}@${{ secrets.LUNA_HOST }}
+        run: |
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" \
+            --exclude '.git' --exclude '.env' --exclude '.github' \
+            ./ "$TARGET:/srv/vibe-poker/"
+      - name: Restart service
+        env:
+          TARGET: ${{ secrets.LUNA_USER }}@${{ secrets.LUNA_HOST }}
+        run: ssh -i ~/.ssh/id_deploy "$TARGET" "sudo systemctl restart vibe-poker"

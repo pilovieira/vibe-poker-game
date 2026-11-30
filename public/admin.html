@@ -298,7 +298,7 @@
 
 <body>
 
-    <!-- Shown while Firebase restores the session -->
+    <!-- Shown while the session is being checked -->
     <div id="boot-view" class="container">
         <div class="loading"><span class="spinner"></span>Loading...</div>
     </div>
@@ -560,7 +560,7 @@
             return String(str).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
         }
 
-        const loadFb = () => import('./firebase.js');
+        const loadFb = () => import('./api.js');
 
         // Only one of boot / login / admin views is visible at a time.
         function showView(name) {

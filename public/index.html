@@ -1013,7 +1013,7 @@
             updateBlinds();
         }
 
-        // ── Data layer: Firebase Realtime Database ──────────────────────────
+        // ── Data layer: Node + Redis API (api.js) ──────────────────────────
 
         // These module-level variables are populated by initData() before any render
         let rankingsData = {};
@@ -1143,12 +1143,12 @@
         }
 
         /**
-         * Fetch all data from Firebase Realtime Database, populate the global
+         * Fetch all data from the API, populate the global
          * variables, and then render everything.
          */
         async function initData() {
             try {
-                const fb = await import('./firebase.js');
+                const fb = await import('./api.js');
                 const playerList = await fb.getPlayers();
                 const [rawGames, hof] = await Promise.all([fb.getGames(playerList), fb.getHof(playerList)]);
 
@@ -1187,7 +1187,7 @@
             } catch (err) {
                 console.error('Failed to load data from server:', err);
                 document.getElementById('rankings-container').innerHTML =
-                    `<div class="error"><h2>⚠️ Cannot load data</h2><p>Could not reach Firebase Realtime Database. Please try again.</p></div>`;
+                    `<div class="error"><h2>⚠️ Cannot load data</h2><p>Could not reach the server. Please try again.</p></div>`;
             }
         }
 
@@ -1201,7 +1201,7 @@
             const lastTab = localStorage.getItem('pokerActiveTab') || 'ranking-tab';
             switchTab(lastTab);
 
-            // Fetch data from Firebase and render
+            // Fetch data from the API and render
             await initData();
         });
     </script>
