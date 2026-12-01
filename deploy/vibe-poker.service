@@ -1,22 +1,18 @@
-# /etc/systemd/system/vibe-poker.service
 [Unit]
-Description=Vibe Poker (Node + Redis)
-After=network.target redis-server.service
-Wants=redis-server.service
+Description=Vibe Poker (Node.js, porta 1519)
+After=network-online.target redis-server.service
+Wants=network-online.target redis-server.service
 
 [Service]
 Type=simple
 User=luna
 WorkingDirectory=/home/luna/projects/vibe-poker-game
 EnvironmentFile=/home/luna/projects/vibe-poker-game/.env
-# Adjust if node is not in /usr/bin (check with `which node` as the luna user)
+Environment=NODE_ENV=production
 ExecStart=/usr/bin/node server/index.js
 Restart=always
-RestartSec=3
+RestartSec=5
 NoNewPrivileges=true
-ProtectSystem=full
-ProtectHome=read-only
-PrivateTmp=true
 
 [Install]
 WantedBy=multi-user.target
