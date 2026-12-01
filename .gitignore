@@ -69,3 +69,17 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+# Secrets, keys and data dumps: nothing like this may ever be committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.rdb
+*.aof
+dump*.json
+backup*
+data/

@@ -1,0 +1,307 @@
+/* Admin pages: same "Midnight Casino" look as the app (tokens come from ranking.css). */
+
+[hidden] { display: none !important; }
+
+body { padding-bottom: 40px; }
+.container { margin-top: 0; padding-top: 28px; }
+
+.admin-topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.user-email {
+    color: var(--muted);
+    font-size: 0.9em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.btn-logout {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font: 700 0.85rem var(--sans);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+.admin-subnav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+}
+
+.subnav-btn {
+    padding: 10px 18px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 700 0.9rem var(--sans);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.subnav-btn:hover { color: var(--text); border-color: var(--line-strong); }
+
+.subnav-btn.active {
+    color: #1b1300;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    box-shadow: 0 4px 18px rgba(245, 196, 81, 0.3);
+}
+
+.admin-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 26px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.admin-card h2 {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* ---- Forms ---- */
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font: 500 1rem var(--sans);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.18);
+}
+
+select.form-control option { background: #0e1d17; color: var(--text); }
+textarea.form-control { resize: vertical; }
+input[type=file].form-control { padding: 9px; }
+
+.btn-submit {
+    width: 100%;
+    padding: 13px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--green), var(--green-2));
+    color: #04140b;
+    font: 800 1rem var(--sans);
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(43, 214, 123, 0.25);
+}
+
+.btn-submit:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.btn-submit:active { transform: scale(0.98); }
+
+.btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: none;
+    border: 1px solid var(--line);
+}
+
+/* ---- Tables & lists ---- */
+.admin-table-container { overflow-x: auto; margin-top: 8px; }
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+.admin-table th {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.admin-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+.btn-delete {
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 93, 108, 0.4);
+    border-radius: 999px;
+    background: rgba(255, 93, 108, 0.12);
+    color: var(--red);
+    font: 700 0.8rem var(--sans);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-delete:hover { background: rgba(255, 93, 108, 0.25); }
+
+.btn-delete.btn-edit {
+    border-color: rgba(43, 214, 123, 0.4);
+    background: rgba(43, 214, 123, 0.12);
+    color: var(--green);
+}
+
+.btn-delete.btn-edit:hover { background: rgba(43, 214, 123, 0.25); }
+
+.alert {
+    display: none;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+.alert-success {
+    background: rgba(43, 214, 123, 0.12);
+    color: var(--green);
+    border: 1px solid rgba(43, 214, 123, 0.35);
+}
+
+.alert-error {
+    background: rgba(255, 93, 108, 0.12);
+    color: #ff9aa3;
+    border: 1px solid rgba(255, 93, 108, 0.35);
+}
+
+.player-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: all 0.2s;
+}
+
+.player-list-item:hover { border-color: rgba(245, 196, 81, 0.5); transform: translateX(3px); }
+.player-info-container { display: flex; align-items: center; gap: 12px; }
+
+.year-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+.game-players-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+
+.game-player-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.game-player-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.game-player-row input[type=checkbox] { accent-color: var(--green); width: 17px; height: 17px; }
+.game-player-row input[type=number] { width: 64px; padding: 6px; text-align: center; }
+
+.game-pot-preview {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(245, 196, 81, 0.08);
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.game-pot-preview:empty { display: none; }
+
+.admin-grid { display: grid; gap: 28px; }
+.admin-grid-2 { grid-template-columns: 1fr 1fr; }
+.admin-grid-3 { grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+/* ---- Login ---- */
+.login-wrapper { min-height: 80vh; display: flex; align-items: center; justify-content: center; }
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 0;
+    background:
+        radial-gradient(400px 160px at 50% 0%, rgba(245, 196, 81, 0.14), transparent 70%),
+        var(--surface);
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 768px) {
+    .container { padding: 14px 12px 30px; }
+    h1 { font-size: 1.6rem; margin-bottom: 18px; }
+    .admin-grid-2, .admin-grid-3 { grid-template-columns: 1fr; gap: 0; }
+    .admin-card { padding: 18px 14px; margin-bottom: 20px; }
+    .admin-card h2 { font-size: 1.3rem; }
+    .admin-subnav { gap: 6px; margin-bottom: 20px; }
+    .subnav-btn { flex: 1 1 0; padding: 10px 6px; font-size: 0.78rem; }
+    /* 16px inputs stop iOS Safari from zooming on focus; bigger tap targets */
+    .form-control { font-size: 16px; }
+    .btn-submit, .btn-logout { min-height: 44px; }
+    .btn-delete { padding: 8px 12px; min-height: 36px; }
+    #players-list-container { max-height: 320px !important; }
+    .admin-table th, .admin-table td { padding: 8px 4px; font-size: 0.8em; }
+    .admin-table th:first-child, .admin-table td:first-child { display: none; }
+    /* games table: drop "Players / Pot" and stack Edit / Delete so the actions stay on screen */
+    #tab-games .admin-table th:nth-child(5), #tab-games .admin-table td:nth-child(5) { display: none; }
+    #tab-games .admin-table .ranking-avatar { display: none; }
+    .admin-table td:last-child .btn-delete { display: block; width: 100%; margin: 3px 0; }
+}
+
+@media (max-width: 420px) {
+    .subnav-btn { font-size: 0.7rem; }
+    .admin-table th, .admin-table td { padding: 8px 4px; font-size: 0.8em; }
+}

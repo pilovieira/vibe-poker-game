@@ -1,0 +1,18 @@
+[Unit]
+Description=Vibe Poker (Node.js, porta 1519)
+After=network-online.target redis-server.service
+Wants=network-online.target redis-server.service
+
+[Service]
+Type=simple
+User=luna
+WorkingDirectory=/home/luna/projects/vibe-poker-game
+EnvironmentFile=/home/luna/projects/vibe-poker-game/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -50,26 +50,44 @@ A dedicated space for the most rare and memorable hands in your group's history.
 - **Aesthetics**: Custom-designed "Poker Felt" theme with glassmorphism effects and vibrant gradients.
 - **Responsive**: Mobile-first design. On small screens, the navbar collapses into an icon-only mode with tiny page labels for maximum space.
 - **Persistence**: All live game data (blinds, add-ons, guest players) is persisted in `localStorage`. You can refresh the page or return later without losing your session.
-- **Data Engine**: Firebase Realtime Database under the root path `vibe-poker` (players with embedded avatar, games, hall_of_fame), read directly by the browser with the Firebase JS SDK (`public/firebase.js`).
-- **Admin**: Firebase Auth (email/password). A user is admin when their UID is listed at `vibe-poker/admins/<uid>: true`; `database.rules.json` enforces read-public / write-admin-only.
-- **Deploy**: `firebase deploy --only database,hosting` (project `pilovieira-sandbox`, site `vibe-poker`). No server required.
+- **Server**: Node.js + Express (`server/`), serving the static pages in `public/` and a small JSON API under `/api`.
+- **Data**: Redis. Everything the app stores lives under the `vibe-poker:` key prefix (hashes `players`, `games`, `hof`, plus `admins` and short-lived `session:*` keys), so the same Redis can host other apps.
+- **Admin**: Only admins can change data. Admins are e-mail + password; the password is stored as a salted scrypt hash in Redis (never in git or `.env`). Login creates an opaque server-side session (HttpOnly, SameSite=Strict cookie, 8 h), logins are rate limited per IP, every write endpoint requires the session and all input is validated on the server.
+- **Deploy**: dedicated server "luna", same flow as the other apps there: `ssh vibe-poker-deploy` runs `deploy/deploy.sh` (git fast-forward, `npm ci` if the lock changed, systemd restart, health check). Cloudflare Tunnel exposes it. See `deploy/DEPLOY.md`.
 
 ---
 
 ## 📂 Project Structure
 
-- `index.html`: The core application hub containing all tabs and modals.
-- `ranking.css`: A comprehensive design system covering everything from standard layouts to mobile-specific micro-interactions.
-- `firebase.js`: Firebase SDK layer (Realtime Database reads/writes + Auth) shared by index, login and admin pages.
-
+- `public/index.html`, `public/admin.html`: the app and the admin pages.
+- `public/ranking.css`: the design system.
+- `public/api.js`: browser client for the `/api` endpoints.
+- `server/`: `index.js` (boot), `app.js` (routes), `store.js` (Redis data + validation), `auth.js` (admin login and sessions).
+- `scripts/`: `create-admin.js`, `import-firebase.js` (one-off migration).
+- `deploy/`: server-side deploy script, systemd unit and the setup guide. `.github/workflows/`: secrets scan.
+- `test/`: integration tests (`npm test`, needs a Redis).
 
 ---
 
 ## 🚦 Getting Started
 
-1. **Clone the repository.**
-2. **Open `index.html`** in any modern web browser.
-3. **Pro Tip**: Run via a local server (e.g., `python3 -m http.server 8000`) to enable dynamic features.
+1. `npm install`
+2. `cp .env.example .env` and adjust it (Redis URL, port).
+3. `npm run create-admin -- you@example.com` (asks for the password; stored hashed in Redis).
+4. `npm start` and open http://127.0.0.1:1519 (admin at `/admin`).
+
+### Migrating the data from Firebase (one time)
+
+Put `FIREBASE_DB_URL` in `.env`, then `npm run import-firebase` (use `-- --dry-run` to only count). Ids are kept.
+
+---
+
+## 🔒 Security (public repository)
+
+- No secret is ever committed: configuration comes from `.env` (git-ignored; `.env.example` only has placeholders), admin passwords live hashed in Redis, the deploy key is a dedicated SSH key kept on the developer machine, restricted on the server to the deploy script (nothing deploy-related is stored in GitHub).
+- A gitleaks workflow scans every push and pull request. Enable GitHub secret scanning and push protection in the repository settings too.
+- Redis must listen only on localhost (or be firewalled) and, if possible, require a password (`REDIS_URL=redis://:password@127.0.0.1:6379`).
+- Serve the site over HTTPS (Cloudflare Tunnel); the session cookie gets the `Secure` flag automatically behind the proxy with `TRUST_PROXY=1`.
 
 ---
 

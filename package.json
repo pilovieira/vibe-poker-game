@@ -1,0 +1,20 @@
+{
+  "name": "vibe-poker-game",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Vibe Poker Tracker: Node + Redis",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "create-admin": "node scripts/create-admin.js",
+    "import-firebase": "node scripts/import-firebase.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "redis": "^4.7.1"
+  }
+}
