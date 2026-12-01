@@ -18,54 +18,75 @@ A premium, mobile-responsive web application designed to manage, track, and cele
 
 ## 🚀 Interactive Features
 
-### 🏆 Ranking System
-Experience a professional leaderboard system that tracks dominance across the years.
-- **Yearly Sections**: Segmented rankings showing winners for each competitive season.
-- **🌍 Global Leaderboard**: An aggregate "All-Time" ranking section at the bottom to identify the true legends.
-- **🤝 Competition Logic**: Fair ranking for ties (e.g., if two players share 1st, the next is 3rd), ensuring every win counts.
-- **Privacy Focus**: Ability to hide specific years (like "2000") from the public leaderboard while keeping the data for player stats.
+The app has five tabs: **Ranking**, **Players**, **Game**, **History** and **Hall of Fame**.
 
-### 👥 Player Management
-- **Custom Avatars**: Integration for personalized player photos or sleek generic icons.
-- **Player Profiles**: Click any player to open a detailed modal showing their total trophy count and Hall of Fame entries.
-- **Dynamic Roster**: Add manual guest players on the fly during a game session.
+### 🏆 Ranking System
+A leaderboard that tracks dominance across the years.
+- **Yearly Sections**: one ranking per season, with a **📜 History** button that lists every winner of that year.
+- **Win / Rate / Buy switch**: each year can be ranked by **wins**, by **win rate** (wins ÷ games played, shown as `4/16 · 25%`, players with no win are left out) or by **buy-ins** (who paid for the most buy-ins and add-ons). Rate and Buy only exist for years that have the players list of each game (2026 onwards); older years only know the winners.
+- **🌍 Global Leaderboard**: an all-time ranking of wins at the bottom.
+- **🤝 Competition Logic**: fair ranking for ties (if two players share 1st, the next is 3rd).
+- **Relative bars**: every row has a bar that shows how far it is from the leader.
+- **Privacy Focus**: specific years (like "2000") can be hidden from the public leaderboard while keeping the data for player stats.
+
+### 👥 Players
+- **Custom Avatars**: players have a photo (or a generic icon), stored as a small image inside Redis (see below).
+- **Player Profiles**: click any player to open a modal with their bio, total wins and Hall of Fame entries.
 
 ### 🃏 The "Game" Dashboard
-The nerve center of your poker night:
+The nerve center of the poker night. It is a live scratchpad kept in the browser (`localStorage`), so you can refresh or come back later without losing the session:
+- **📢 Live Blinds**: Small Blind and Big Blind from a selectable base, with quick +/- buttons.
+- **💰 Prize Calculator**: total pot from the buy-ins/add-ons and the buy-in value; **1st place gets 70%** (rounded up to a multiple of 10) and **2nd place gets the rest**.
+- **📍 Add-on Tracker**: single-tap counters for buy-ins and add-ons per player; players marked as "OUT" go to the bottom, dimmed. Guest players can be added on the fly, and the player list and the pot summary can be shared or copied.
 
-- **📢 Live Blinds**: Instant display of Small Blind and Big Blind values based on a selectable base.
-- **💰 Prize Calculator**: 
-    - Real-time calculation of the **Total Pot** based on Add-ons and Buy-in multiplier.
-    - Automatic prize distribution: **1st Place (70%)** and **2nd Place (30%)** with smart rounding.
-- **📍 Add-on Tracker**: Single-tap tracking for re-buys and add-ons. Players marked as "OUT" are automatically moved to the bottom and dimmed.
+### 📜 History
+Every game ever played, one page per year: date, 🥇 and 🥈 with the prize each one took, buy-in, pot, chips and who played (with `×N` for multiple buy-ins). Games from before the players list existed show only the winners.
 
 ### ⭐ Hall of Fame
-A dedicated space for the most rare and memorable hands in your group's history. Only the best Royal Flushes and Quad Tens make it here!
+A dedicated space for the rarest and most memorable hands in the group's history (Royal Flush, Straight Flush, Four of a Kind...), shown with the four suits as emoji.
+
+### ⚙️ Admin
+Available at `/admin` after logging in. Only admins can change anything:
+- **Players Manager**: create and edit players, bio and avatar (cropped to a square and compressed in the browser).
+- **Games Manager**: register a game with date, buy-in, who played and how many buy-ins/add-ons each one made, and the 1st and 2nd place, with a live preview of the pot split. Games can be edited and deleted, one page per year. The players list is optional, which keeps the old winners-only games valid.
+- **Hall of Fame Manager**: add and remove entries.
 
 ---
 
 ## 🛠️ Technical Details
 
-- **Frontend**: Pure HTML5, CSS3 (Vanilla), and Modern JavaScript (ES6+).
-- **Aesthetics**: Custom-designed "Poker Felt" theme with glassmorphism effects and vibrant gradients.
-- **Responsive**: Mobile-first design. On small screens, the navbar collapses into an icon-only mode with tiny page labels for maximum space.
-- **Persistence**: All live game data (blinds, add-ons, guest players) is persisted in `localStorage`. You can refresh the page or return later without losing your session.
-- **Server**: Node.js + Express (`server/`), serving the static pages in `public/` and a small JSON API under `/api`.
-- **Data**: Redis. Everything the app stores lives under the `vibe-poker:` key prefix (hashes `players`, `games`, `hof`, plus `admins` and short-lived `session:*` keys), so the same Redis can host other apps.
-- **Admin**: Only admins can change data. Admins are e-mail + password; the password is stored as a salted scrypt hash in Redis (never in git or `.env`). Login creates an opaque server-side session (HttpOnly, SameSite=Strict cookie, 8 h), logins are rate limited per IP, every write endpoint requires the session and all input is validated on the server.
-- **Deploy**: dedicated server "luna", same flow as the other apps there: `ssh vibe-poker-deploy` runs `deploy/deploy.sh` (git fast-forward, `npm ci` if the lock changed, systemd restart, health check). Cloudflare Tunnel exposes it. See `deploy/DEPLOY.md`.
+- **Frontend**: pure HTML5, CSS3 and modern JavaScript, no framework and no build step. Fonts (Inter and Playfair Display) come from Google Fonts.
+- **Design**: "Midnight Casino" theme (dark felt, glass cards, gold and emerald accents) shared by the app and the admin through `public/ranking.css`.
+- **Responsive**: mobile-first. On phones the menu is a bottom tab bar and the modals slide up as sheets; on desktop the menu is a floating pill at the top.
+- **Server**: Node.js + Express (`server/`) serving the static pages in `public/` and a small JSON API under `/api`.
+- **Data**: Redis. Everything the app stores lives under the `vibe-poker:` key prefix (hashes `players`, `games` and `hof`, plus `admins` and short-lived `session:*` keys), so the same Redis can host other apps. A game is `{ date, winner1, winner2, buyin, players: { playerId: buyIns } }`, and games and Hall of Fame entries reference players by id.
+- **Avatars**: stored inside the player document as a base64 JPEG (256×256, at most 200 KB), not as files. Backing up Redis backs up the photos.
+- **Admin security**: admins are e-mail + password; the password is a salted scrypt hash in Redis (never in git or `.env`). Login creates an opaque server-side session (HttpOnly, SameSite=Strict cookie, 8 h), logins are rate limited per IP, every write endpoint requires the session and all input is validated on the server.
+- **Deploy**: dedicated server "luna", same flow as the other apps there: `ssh vibe-poker-deploy` runs the server-side `deploy.sh` (git fast-forward, `npm ci` if the lock changed, Redis snapshot, systemd restart, health check); `ssh vibe-poker-deploy status` shows the state and `rollback` goes back to the previous commit (data is not touched). Cloudflare Tunnel exposes it. See `deploy/DEPLOY.md`.
+
+### API
+
+| Method | Path | Access |
+| --- | --- | --- |
+| `GET` | `/api/players`, `/api/games`, `/api/hof` | public |
+| `POST` | `/api/login`, `/api/logout`; `GET` `/api/me` | session |
+| `POST` | `/api/players`, `/api/games`, `/api/hof` | admin |
+| `DELETE` | `/api/games/:id`, `/api/hof/:id` | admin |
+
+`GET /healthz` is used by the deploy health check.
 
 ---
 
 ## 📂 Project Structure
 
 - `public/index.html`, `public/admin.html`: the app and the admin pages.
-- `public/ranking.css`: the design system.
+- `public/ranking.css`, `public/admin.css`: the design system and the admin additions.
 - `public/api.js`: browser client for the `/api` endpoints.
-- `server/`: `index.js` (boot), `app.js` (routes), `store.js` (Redis data + validation), `auth.js` (admin login and sessions).
-- `scripts/`: `create-admin.js`, `import-firebase.js` (one-off migration).
-- `deploy/`: server-side deploy script, systemd unit and the setup guide. `.github/workflows/`: secrets scan.
-- `test/`: integration tests (`npm test`, needs a Redis).
+- `server/`: `index.js` (boot), `app.js` (routes), `store.js` (Redis data and validation), `auth.js` (admin login and sessions).
+- `scripts/`: `create-admin.js` and `import-firebase.js` (one-off migration from the old Firebase database; delete it when no longer needed).
+- `deploy/`: server-side `deploy.sh`, `install.sh`, `sudoers.sh`, the systemd unit and the setup guide `DEPLOY.md`.
+- `.github/workflows/`: secrets scan.
+- `test/`: integration tests.
 
 ---
 
@@ -75,10 +96,13 @@ A dedicated space for the most rare and memorable hands in your group's history.
 2. `cp .env.example .env` and adjust it (Redis URL, port).
 3. `npm run create-admin -- you@example.com` (asks for the password; stored hashed in Redis).
 4. `npm start` and open http://127.0.0.1:1519 (admin at `/admin`).
+5. `npm test` runs the integration tests against a Redis (`REDIS_URL`, default local); they are skipped when there is none.
 
-### Migrating the data from Firebase (one time)
+A Redis on `127.0.0.1:6379` is required.
 
-Put `FIREBASE_DB_URL` in `.env`, then `npm run import-firebase` (use `-- --dry-run` to only count). Ids are kept.
+### Migrating the data from Firebase (one time, already done)
+
+The app used to live on Firebase. To import that data again, put `FIREBASE_DB_URL` in `.env` and run `npm run import-firebase` (`-- --dry-run` only counts). Ids are kept and existing records with the same id are overwritten.
 
 ---
 
