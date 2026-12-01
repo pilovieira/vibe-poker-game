@@ -141,6 +141,8 @@ body::before {
     .navbar {
         bottom: auto;
         top: 16px;
+        width: max-content;
+        max-width: 94vw;
     }
 
     .nav-tab {
@@ -621,6 +623,15 @@ h1 {
 .hof-info .ranking-avatar { grid-area: av; }
 .hof-name { grid-area: name; }
 .hof-date { grid-area: date; }
+.suit {
+    font-family: 'DejaVu Sans', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Symbols', sans-serif;
+    font-size: 1.15em;
+    font-weight: 400;
+    line-height: 1;
+    vertical-align: -0.06em;
+}
+
+.suit-red { color: #ff4d5e; }
 .suit-dark { color: var(--text); }
 
 .hof-hand { grid-area: hand; }

@@ -563,9 +563,11 @@
             }
         }
 
-        // Black suits get the text glyph so they can be light on the dark theme (emoji ones are always black)
+        // All four suits use the same text glyph (the emoji ones are bigger and spades/clubs are always black),
+        // so they share one size and the colour comes from CSS.
         function suitize(hand) {
-            return escapeHtml(hand).replace(/(♠|♣)\uFE0F?/g, '<span class="suit-dark">$1\uFE0E</span>');
+            return escapeHtml(hand).replace(/([♠♣♥♦])\uFE0F?/g, (m, suit) =>
+                `<span class="suit ${suit === '♥' || suit === '♦' ? 'suit-red' : 'suit-dark'}">${suit}\uFE0E</span>`);
         }
 
         function loadHallOfFame() {
