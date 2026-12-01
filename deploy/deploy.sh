@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Server-side deploy for Vibe Poker, same flow as the other apps on luna.
-# Install it OUTSIDE the git clone (e.g. /home/luna/projects/luna-ops/deploy-vibe-poker.sh) and point the
+# Install it OUTSIDE the git clone (e.g. /home/luna/projects/vibe-poker-ops/deploy.sh) and point the
 # forced command of the deploy key at it, so a `git pull` can never change what the key is allowed to run.
 #   ssh vibe-poker-deploy            -> deploy
 #   ssh vibe-poker-deploy status
@@ -9,12 +9,12 @@ set -euo pipefail
 
 APP_DIR=/home/luna/projects/vibe-poker-game
 SERVICE=vibe-poker
-STATE_FILE=/home/luna/projects/luna-ops/vibe-poker.previous
+STATE_FILE=/home/luna/projects/vibe-poker-ops/vibe-poker.previous
 BRANCH=main
 
 cd "$APP_DIR"
 port() { grep -E '^PORT=' .env 2>/dev/null | cut -d= -f2 || true; }
-PORT=$(port); PORT=${PORT:-3100}
+PORT=$(port); PORT=${PORT:-1519}
 
 health() {
   for _ in $(seq 1 20); do

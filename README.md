@@ -74,7 +74,7 @@ A dedicated space for the most rare and memorable hands in your group's history.
 1. `npm install`
 2. `cp .env.example .env` and adjust it (Redis URL, port).
 3. `npm run create-admin -- you@example.com` (asks for the password; stored hashed in Redis).
-4. `npm start` and open http://127.0.0.1:3100 (admin at `/admin`).
+4. `npm start` and open http://127.0.0.1:1519 (admin at `/admin`).
 
 ### Migrating the data from Firebase (one time)
 

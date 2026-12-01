@@ -9,7 +9,7 @@ No secrets in this file. The server is `luna` (192.168.0.21, user `luna`), reach
 - The script refuses to run if the clone has local changes, does `git fetch` + `merge --ff-only`, `npm ci` only when
   `package-lock.json` changed, takes a best-effort Redis `BGSAVE`, restarts the service with `sudo -n systemctl` and checks
   `/healthz`, `/` and `/api/games`. Rollback goes back to the previous commit (Redis data is not touched).
-- Port 3100, systemd unit `vibe-poker`, Cloudflare Tunnel route to `http://localhost:3100`.
+- Port 1519, systemd unit `vibe-poker`, Cloudflare Tunnel route to `http://localhost:1519`.
 
 ## One-time setup
 
@@ -33,10 +33,10 @@ cd vibe-poker-game && npm ci --omit=dev
 cp .env.example .env && chmod 600 .env && nano .env     # REDIS_URL (with password if the Redis has one), TRUST_PROXY=1
 
 # 1) deploy script outside the clone (a git pull must never change what the key may run)
-cp deploy/deploy.sh ~/projects/luna-ops/deploy-vibe-poker.sh && chmod 700 ~/projects/luna-ops/deploy-vibe-poker.sh
+mkdir -p ~/projects/vibe-poker-ops && cp deploy/deploy.sh ~/projects/vibe-poker-ops/deploy.sh && chmod 700 ~/projects/vibe-poker-ops/deploy.sh
 
 # 2) restrict the deploy key to that script: add ONE line to ~/.ssh/authorized_keys
-#    command="/home/luna/projects/luna-ops/deploy-vibe-poker.sh",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-ed25519 AAAA... vibe-poker-deploy
+#    command="/home/luna/projects/vibe-poker-ops/deploy.sh",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-ed25519 AAAA... vibe-poker-deploy
 
 # 3) systemd unit and passwordless restart (only this command)
 sudo cp deploy/vibe-poker.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable vibe-poker
@@ -48,10 +48,10 @@ echo 'FIREBASE_DB_URL=https://<project>.firebaseio.com' >> .env
 npm run import-firebase -- --dry-run && npm run import-firebase
 sed -i '/^FIREBASE_DB_URL=/d' .env                    # no longer needed
 
-sudo systemctl start vibe-poker && curl -s http://127.0.0.1:3100/healthz
+sudo systemctl start vibe-poker && curl -s http://127.0.0.1:1519/healthz
 ```
 
-Cloudflare (dashboard, the tunnel is token-managed): add a public hostname for this app pointing to `http://localhost:3100`.
+Cloudflare (dashboard, the tunnel is token-managed): add a public hostname for this app pointing to `http://localhost:1519`.
 No Cloudflare Access in front: the app has its own admin login.
 
 ## Day to day

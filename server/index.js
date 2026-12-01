@@ -16,7 +16,7 @@ async function main() {
     trustProxy: process.env.TRUST_PROXY === '1'
   });
 
-  const port = Number(process.env.PORT) || 3100;
+  const port = Number(process.env.PORT) || 1519;
   const host = process.env.HOST || '127.0.0.1';
   const server = app.listen(port, host, () => console.log(`Vibe Poker listening on http://${host}:${port}`));
 
